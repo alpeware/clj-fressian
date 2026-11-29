@@ -1255,7 +1255,7 @@
      (read-slice [_ n]
        (let [end (+ idx n)]
          (if (<= end len)
-           (let [res (.subarray ba idx end)]
+           (let [res (.slice ba idx end)]
              (set! idx end)
              res)
            (throw (ex-info "Unexpected EOF in Fressian stream" {})))))
