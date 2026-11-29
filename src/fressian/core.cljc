@@ -1255,7 +1255,8 @@
      (read-slice [_ n]
        (let [end (+ idx n)]
          (if (<= end len)
-           (let [res (.slice ba idx end)]
+           (let [res (js/Uint8Array. n)]
+             (.set res (.subarray ba idx end))
              (set! idx end)
              res)
            (throw (ex-info "Unexpected EOF in Fressian stream" {})))))
